@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.tmp/
+tools/.bin/
+.DS_Store

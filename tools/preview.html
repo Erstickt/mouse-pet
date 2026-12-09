@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>鼠标宠物 · 浏览器预览</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { background: linear-gradient(160deg, #5b7fa6 0%, #8fb3d9 45%, #d7e6f2 100%); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+  canvas { position: fixed; left: 0; top: 0; }
+  #tip { position: fixed; left: 16px; bottom: 14px; color: rgba(255,255,255,.92); font-size: 13px; line-height: 1.7; text-shadow: 0 1px 2px rgba(0,0,0,.35); pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="tip">浏览器预览：移动鼠标，绳子会跟着甩。<br>来回猛甩会晕；停住不动会睡觉；鼠标移到页面底部，猫会落地坐着。</div>
+<script src="../src/shared/defaults.js"></script>
+<script src="../src/shared/skins.js"></script>
+<script src="../src/renderer/physics.js"></script>
+<script src="../src/renderer/cat.js"></script>
+<script src="../src/renderer/behavior.js"></script>
+<script src="../src/renderer/overlay.js"></script>
+<script>
+(function () {
+  'use strict';
+  var params = new URLSearchParams(location.search);
+  var cfg = JSON.parse(JSON.stringify(PetDefaults.CONFIG));
+  if (params.get('skin')) cfg.cat.skin = params.get('skin');
+  if (params.get('cheeky')) cfg.behavior.cheeky = parseInt(params.get('cheeky'), 10);
+  if (params.get('sleep')) cfg.behavior.sleepAfter = parseFloat(params.get('sleep'));
+  if (params.get('len')) cfg.rope.length = parseFloat(params.get('len'));
+  if (params.get('size')) cfg.cat.size = parseFloat(params.get('size'));
+  if (params.get('speech') === '0') cfg.behavior.speech = false;
+  var canvas = document.getElementById('stage');
+  var ov = new PetOverlay(canvas, {
+    init: function () {
+      var w = window.innerWidth, h = window.innerHeight;
+      return Promise.resolve({
+        config: cfg,
+        displayId: 0,
+        displays: [{ id: 0, bounds: { x: 0, y: 0, width: w, height: h }, workArea: { x: 0, y: 0, width: w, height: h } }]
+      });
+    },
+    onConfig: function () {},
+    onDisplays: function () {},
+    onVisible: function () {},
+    onCursor: function (cb) {
+      window.addEventListener('mousemove', function (e) { cb(e.clientX, e.clientY); });
+      // 自动化测试用：?auto=1 时由脚本驱动一个虚拟鼠标
+      window.__feedCursor = cb;
+    }
+  });
+  ov.start();
+  window.__ov = ov;
+})();
+</script>
+</body>
+</html>

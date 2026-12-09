@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>鼠标宠物设置</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f6f8; --card: #ffffff; --fg: #1f2328; --sub: #6b7280;
+    --line: #e2e5e9; --chip: #eef0f3; --accent: #e5484d; --accent-fg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1f24; --card: #252930; --fg: #e8eaed; --sub: #9aa4b2;
+      --line: #343a44; --chip: #30363f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg); overflow-y: auto;
+    font: 14px/1.5 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-user-select: none; user-select: none;
+  }
+  main { padding: 16px 18px 22px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 16px; margin: 0 0 2px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  h2 { font-size: 13px; margin: 0 0 8px; color: var(--sub); font-weight: 600; display: flex; justify-content: space-between; }
+  h2 output { color: var(--fg); font-variant-numeric: tabular-nums; }
+  button { font: inherit; color: var(--fg); background: var(--chip); border: 1px solid var(--line); cursor: pointer; }
+  button:hover { border-color: var(--sub); }
+  button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { border-radius: 999px; padding: 5px 12px; }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .seg button { border-radius: 8px; padding: 6px 4px; }
+  input[type=range] { width: 100%; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 0; }
+  .row + .row { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 9px; }
+  input[type=text] {
+    width: 100%; font: inherit; padding: 6px 8px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+    -webkit-user-select: text; user-select: text;
+  }
+  .hint { color: var(--sub); font-size: 12px; margin: 6px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .actions button { border-radius: 8px; padding: 6px 10px; }
+  #msg { color: var(--sub); font-size: 12px; min-height: 18px; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>鼠标宠物设置</h1>
+
+  <section>
+    <h2>皮肤</h2>
+    <div class="chips" id="skins"></div>
+  </section>
+
+  <section>
+    <h2>贱萌程度</h2>
+    <div class="seg" id="cheeky"></div>
+    <p class="hint">0 乖（不闹、不说话）· 1 偶尔犯贱 · 2 默认 · 3 放肆</p>
+  </section>
+
+  <section>
+    <h2>绳长 <output id="lenOut"></output></h2>
+    <input id="len" type="range" min="60" max="420" step="10">
+  </section>
+
+  <section>
+    <h2>猫的大小 <output id="sizeOut"></output></h2>
+    <input id="size" type="range" min="0.6" max="1.8" step="0.1">
+  </section>
+
+  <section>
+    <div class="row"><label for="speech">气泡台词</label><input id="speech" type="checkbox"></div>
+    <div class="row"><label for="login">开机自启</label><input id="login" type="checkbox"></div>
+  </section>
+
+  <section>
+    <h2>显示 / 隐藏快捷键</h2>
+    <input id="hotkey" type="text" placeholder="例如 CommandOrControl+Shift+P">
+    <p class="hint">留空表示不注册。改完按回车或点到别处生效。</p>
+  </section>
+
+  <section>
+    <h2>高级</h2>
+    <div class="actions">
+      <button data-act="openConfig">打开配置文件…</button>
+      <button data-act="openSkins">打开皮肤文件夹…</button>
+      <button data-act="reload">重载配置</button>
+    </div>
+  </section>
+
+  <p id="msg"></p>
+</main>
+<script src="settings.js"></script>
+</body>
+</html>

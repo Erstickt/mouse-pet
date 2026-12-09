@@ -1,0 +1,71 @@
+{
+  "name": "dsh-mouse-pet",
+  "version": "1.0.0",
+  "description": "挂在鼠标上的贱萌猫：Windows / macOS 桌面宠物",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "sim": "node tools/sim-test.js",
+    "render": "electron tools/render-poses.js",
+    "e2e": "node tools/e2e.js",
+    "icons": "electron tools/make-icons.js",
+    "build": "electron-builder --mac --win",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.dsh.mousepet",
+    "productName": "DSH Mouse Pet",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "icon": "build/icon.png",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "DSH Mouse Pet"
+    },
+    "portable": {
+      "artifactName": "DSH-Mouse-Pet-portable-${version}.exe"
+    }
+  }
+}
