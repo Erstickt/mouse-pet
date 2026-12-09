@@ -284,11 +284,13 @@
     }
 
     var pad = 8;
+    // clearRect uses canvas pixel coordinates after the transform is reset.
+    var left = Math.floor((x0 - pad - this.ox) * dpr);
+    var top = Math.floor((y0 - pad - this.oy) * dpr);
+    var right = Math.ceil((x1 + pad - this.ox) * dpr);
+    var bottom = Math.ceil((y1 + pad - this.oy) * dpr);
     this.dirty = {
-      x: Math.floor((x0 - pad) * dpr) - this.ox * dpr * 0,
-      y: Math.floor((y0 - pad) * dpr),
-      w: Math.ceil((x1 - x0 + pad * 2) * dpr),
-      h: Math.ceil((y1 - y0 + pad * 2) * dpr)
+      x: left, y: top, w: right - left, h: bottom - top
     };
   };
 
